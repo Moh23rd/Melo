@@ -1,0 +1,93 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Publish release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Read the changelog entry
+        id: notes
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          from pathlib import Path
+
+          tag = os.environ["GITHUB_REF_NAME"]
+          version = tag[1:] if tag.startswith("v") else tag
+          lines = Path("CHANGELOG.md").read_text(encoding="utf-8").splitlines()
+
+          start = None
+          for i, line in enumerate(lines):
+              if re.match(rf"^##\s+\[{re.escape(version)}\](?:\s|$)", line):
+                  start = i + 1
+                  break
+          if start is None:
+              sys.exit(f'CHANGELOG.md has no "## [{version}]" section for tag {tag}.')
+
+          end = len(lines)
+          for j in range(start, len(lines)):
+              if lines[j].startswith("## "):
+                  end = j
+                  break
+
+          body = "\n".join(lines[start:end]).strip()
+          if not body:
+              sys.exit(f"The CHANGELOG.md section for {version} is empty.")
+
+          footer = (
+              "\n\n---\n\n"
+              "**Install the app:** https://moh23rd.github.io/Melo/\n"
+              f"**Download:** `melo-{version}.zip` (the static app files)\n"
+          )
+          Path("release-notes.md").write_text(body + footer, encoding="utf-8")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"version={version}\n")
+          PY
+
+      - name: Build the app zip
+        run: |
+          set -euo pipefail
+          VERSION="${{ steps.notes.outputs.version }}"
+          STAGE="Melo-${VERSION}"
+          mkdir -p "dist/${STAGE}"
+          cp -R index.html manifest.webmanifest sw.js icons LICENSE "dist/${STAGE}/"
+          (cd dist && zip -r -9 -q "../melo-${VERSION}.zip" "${STAGE}")
+          unzip -l "melo-${VERSION}.zip" | tail -n 20
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          VERSION="${{ steps.notes.outputs.version }}"
+          TAG="${GITHUB_REF_NAME}"
+          EXTRA=()
+          if [[ "$VERSION" == *-* ]]; then
+            EXTRA+=(--prerelease)
+          fi
+          gh release create "$TAG" "melo-${VERSION}.zip" \
+            --verify-tag \
+            --title "Melo ${TAG}" \
+            --notes-file release-notes.md \
+            "${EXTRA[@]}"
