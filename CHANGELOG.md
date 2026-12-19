@@ -9,6 +9,8 @@ as the GitHub Release notes.
 
 ## [Unreleased]
 
+## [0.9.1-beta.14] - 2026-12-19
+
 ### Added
 
 - Home with My Supermix, mixes made for you, For you picks, recently played,
