@@ -11,16 +11,15 @@
 </p>
 
 <p align="center">
-  <a href="https://moh23rd.github.io/Melo/"><img src="docs/badges/open-melo.svg" height="40" alt="Open Melo"></a>
-  &nbsp;
-  <a href="#install"><img src="docs/badges/install-guide.svg" height="40" alt="Install on your device"></a>
+  <a href="https://moh23rd.github.io/Melo/"><img src="https://img.shields.io/badge/Open_Melo-%E2%86%92-fa2d48?style=for-the-badge" alt="Open Melo"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/Install_on_your_device-blue?style=for-the-badge" alt="Install on your device"></a>
 </p>
 
 <p align="center">
-  <img src="docs/badges/pill-local-first.svg" height="30" alt="Local-first">
-  <img src="docs/badges/pill-installs.svg" height="30" alt="Installs like an app">
-  <img src="docs/badges/pill-private.svg" height="30" alt="No account, no uploads">
-  <img src="docs/badges/pill-offline.svg" height="30" alt="Offline app shell">
+  <img src="https://img.shields.io/badge/local--first-yes-brightgreen?style=flat-square" alt="Local-first">
+  <img src="https://img.shields.io/badge/install-from_your_browser-blue?style=flat-square" alt="Installs like an app">
+  <img src="https://img.shields.io/badge/account_%26_uploads-none-lightgrey?style=flat-square" alt="No account and no uploads">
+  <img src="https://img.shields.io/badge/offline-app_shell-green?style=flat-square" alt="Offline app shell">
 </p>
 
 Melo plays the music you already own. Pick songs from your phone or computer and
@@ -148,7 +147,6 @@ Music folder sync, need `localhost` or HTTPS.
 ├── sw.js                 # service worker: offline app shell
 ├── icons/                # app icons and the iOS home screen icon
 ├── docs/
-│   ├── badges/           # the badges at the top of this README
 │   └── screenshots/      # the ten screens in the tour above
 ├── .github/              # CI, release workflow, Pages deploy, templates
 ├── CHANGELOG.md          # release notes, copied into each GitHub Release
