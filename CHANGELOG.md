@@ -9,6 +9,11 @@ as the GitHub Release notes.
 
 ## [Unreleased]
 
+### Changed
+
+- Adding many songs now runs in batches, shows a progress count with a Cancel
+  button, and redraws the list once per batch.
+
 ## [0.9.1-beta.14] - 2026-12-19
 
 ### Added
